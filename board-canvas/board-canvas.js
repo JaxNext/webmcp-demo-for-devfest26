@@ -14,12 +14,12 @@
 //   <script type="module" src="board-canvas/board-canvas.js"></script>
 //
 // The component owns painting and pointer input; the model itself stays in
-// editor/state.js so the toolbar and the future WebMCP tools can share it.
+// state/index.js so the toolbar and the future WebMCP tools can share it.
 // Commands announce changes through `onStateChange`, which this component
 // subscribes to.
 
 import { loadTemplate } from '../shared/load-template.js';
-import { state, getDraft, setDraft, onStateChange, pushSnapshot, notifyChange } from '../editor/state.js';
+import { state, getDraft, setDraft, onStateChange, pushSnapshot, notifyChange } from '../state/index.js';
 
 // Start the fetch immediately; the element waits on this promise in `ready`.
 const templatePromise = loadTemplate(new URL('./board-canvas.template.html', import.meta.url));

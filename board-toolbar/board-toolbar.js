@@ -15,23 +15,13 @@
 // The component owns its markup, clicks, and the board commands they run.
 
 import { loadTemplate } from '../shared/load-template.js';
-import { state, pushSnapshot, notifyChange } from '../editor/state.js';
+import { undo, clear } from '../state/index.js';
 import { getCanvas } from '../board-canvas/board-canvas.js';
 
 
 const actions = {
-  undo() {
-    const prev = state.undoStack.pop();
-    if (prev != null) {
-      state.items = JSON.parse(prev);
-      notifyChange();
-    }
-  },
-  clear() {
-    pushSnapshot();
-    state.items = [];
-    notifyChange();
-  },
+  undo,
+  clear,
   export () {
     const a = document.createElement('a');
     a.href = getCanvas().toDataURL('image/png');

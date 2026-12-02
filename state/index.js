@@ -1,4 +1,4 @@
-// state.js — the whiteboard's data. No drawing, no DOM.
+// state/index.js — the whiteboard's data. No drawing, no DOM.
 //
 // `state` is one mutable object, so every module sees the same board.
 // `draft` is reassigned on every stroke instead of mutated, and imported
@@ -24,6 +24,20 @@ export function setBrush({ tool, color, width, fill }) {
 
 export function pushSnapshot() {
   state.undoStack.push(JSON.stringify(state.items));
+}
+
+export function undo() {
+  const prev = state.undoStack.pop();
+  if (prev != null) {
+    state.items = JSON.parse(prev);
+    notifyChange();
+  }
+}
+
+export function clear() {
+  pushSnapshot();
+  state.items = [];
+  notifyChange();
 }
 
 // --- change notification -----------------------------------------------------

@@ -46,13 +46,13 @@ prompt-generator h2 {
 }
 
 .style-tab {
-  padding: 6px 9px;
+  position: relative;
+  flex: none;
+  padding: 6px 7px;
   font-size: 12.5px;
   color: #5b6472;
   background: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
   cursor: pointer;
   border-radius: 6px 6px 0 0;
 }
@@ -62,10 +62,17 @@ prompt-generator h2 {
   color: #1f2430;
 }
 
-.style-tab[aria-selected="true"] {
+/* The underline is a border on a pseudo-element: it takes no layout space, so
+   neighbouring tabs don't shift. */
+.style-tab.is-selected {
   color: #1e88e5;
-  border-bottom-color: #1e88e5;
-  font-weight: 600;
+}
+
+.style-tab.is-selected::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid #1e88e5;
 }
 
 .style-tab:focus-visible {
@@ -73,12 +80,11 @@ prompt-generator h2 {
   outline-offset: -2px;
 }
 
-.style-pane[hidden] { display: none; }
-
 .pane-thumb {
   display: block;
   width: 100%;
   height: 92px;
+  object-fit: cover;
   border: 1px solid #e3e6ea;
   border-radius: 8px;
   margin-bottom: 10px;

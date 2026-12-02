@@ -16,7 +16,7 @@
 // once the template has loaded; its markup and IDs stay internal.
 
 import { loadTemplate } from '../shared/load-template.js';
-import { setBrush } from '../editor/state.js';
+import { setBrush } from '../state/index.js';
 
 // Start the fetch immediately; the element waits on this promise in `ready`.
 const templatePromise = loadTemplate(new URL('./brush-palette.template.html', import.meta.url));
@@ -44,7 +44,7 @@ class BrushPalette extends HTMLElement {
   }
 
   // The current brush settings, or null until the template has loaded.
-  get value() {
+  #readValue() {
     const field = (id) => this.querySelector('#' + id);
     const color = field('brush-color');
     if (!color) return null;
@@ -59,7 +59,7 @@ class BrushPalette extends HTMLElement {
 
   // Push the controls' current values into the editor's brush state.
   #applyBrush() {
-    const value = this.value;
+    const value = this.#readValue();
     if (value) setBrush(value);
   }
 
