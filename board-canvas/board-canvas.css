@@ -1,0 +1,21 @@
+/* board-canvas.css — styles for the <board-canvas> component.
+   Linked from each page's <head> so the board is laid out on first paint. */
+
+board-canvas {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 900px;
+  /* Reserve the board's 3:2 box before the async template mounts. */
+  aspect-ratio: 3 / 2;
+}
+
+#board {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}

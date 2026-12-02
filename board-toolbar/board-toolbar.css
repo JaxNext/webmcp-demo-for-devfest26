@@ -1,0 +1,21 @@
+/* board-toolbar.css — styles for the <board-toolbar> component.
+   Linked from each page's <head> so the buttons are laid out on first paint. */
+
+board-toolbar { display: block; }
+
+#toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#toolbar button {
+  padding: 6px 14px;
+  font-size: 13px;
+  border: 1px solid #d4d9e0;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#toolbar button:hover { background: #eef1f5; }

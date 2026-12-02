@@ -5,52 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Whiteboard (before WebMCP)</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../prompt-generator/prompt-generator.css">
+  <link rel="stylesheet" href="brush-palette/brush-palette.css">
+  <link rel="stylesheet" href="board-toolbar/board-toolbar.css">
+  <link rel="stylesheet" href="board-canvas/board-canvas.css">
+  <link rel="stylesheet" href="prompt-generator/prompt-generator.css">
 </head>
 <body>
   <header>
     <h1>Whiteboard</h1>
-    <p id="status">Ready.</p>
   </header>
 
-  <div id="palette">
-    <label for="brush-color">Brush color
-      <input id="brush-color" name="color" type="color" value="#1e88e5">
-    </label>
+  <brush-palette></brush-palette>
 
-    <label for="brush-width">Stroke width
-      <input id="brush-width" name="width" type="range" min="1" max="40" value="4">
-    </label>
-
-    <label for="brush-tool">Tool
-      <select id="brush-tool" name="tool">
-        <option value="brush">Brush</option>
-        <option value="rect">Rectangle</option>
-        <option value="ellipse">Ellipse</option>
-        <option value="line">Line</option>
-        <option value="text">Text</option>
-      </select>
-    </label>
-
-    <label for="brush-fill">
-      <input id="brush-fill" name="fill" type="checkbox">
-      Fill shapes
-    </label>
-  </div>
-
-  <div id="toolbar">
-    <button id="undo-btn" type="button">Undo</button>
-    <button id="clear-btn" type="button">Clear</button>
-    <button id="export-btn" type="button">Export PNG</button>
-  </div>
+  <board-toolbar></board-toolbar>
 
   <div class="workspace">
-    <canvas id="board" width="900" height="600"></canvas>
+    <board-canvas></board-canvas>
 
     <prompt-generator></prompt-generator>
   </div>
 
-  <script type="module" src="app.js"></script>
-  <script src="../prompt-generator/prompt-generator.js"></script>
+  <script type="module" src="board-toolbar/board-toolbar.js"></script>
+  <script type="module" src="brush-palette/brush-palette.js"></script>
+  <script type="module" src="board-canvas/board-canvas.js"></script>
+  <script type="module" src="prompt-generator/prompt-generator.js"></script>
 </body>
 </html>

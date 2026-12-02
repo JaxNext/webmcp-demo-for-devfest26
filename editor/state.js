@@ -25,3 +25,19 @@ export function setBrush({ tool, color, width, fill }) {
 export function pushSnapshot() {
   state.undoStack.push(JSON.stringify(state.items));
 }
+
+// --- change notification -----------------------------------------------------
+//
+// Commands announce that the model changed; the view (the board canvas)
+// subscribes to repaint. This keeps the model from importing the view.
+
+const listeners = new Set();
+
+export function onStateChange(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+export function notifyChange() {
+  for (const fn of listeners) fn();
+}
