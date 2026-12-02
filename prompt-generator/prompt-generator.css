@@ -80,6 +80,17 @@ prompt-generator h2 {
   outline-offset: -2px;
 }
 
+/* The pane is a custom element, so it defaults to inline. An author display
+   rule outranks the UA's `[hidden]` rule, so restate it; `hidden="until-found"`
+   stays laid out and is clipped by the UA's content-visibility rule instead. */
+style-pane {
+  display: block;
+}
+
+style-pane[hidden]:not([hidden="until-found" i]) {
+  display: none;
+}
+
 .pane-thumb {
   display: block;
   width: 100%;
