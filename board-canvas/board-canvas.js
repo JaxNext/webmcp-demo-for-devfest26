@@ -14,9 +14,8 @@
 //   <script type="module" src="board-canvas/board-canvas.js"></script>
 //
 // The component owns painting and pointer input; the model itself stays in
-// state/index.js so the toolbar and the future WebMCP tools can share it.
-// Commands announce changes through `onStateChange`, which this component
-// subscribes to.
+// state/index.js so the toolbar and the WebMCP tools can share it. Commands
+// announce changes through `onStateChange`, which this component subscribes to.
 
 import { loadTemplate } from '../shared/load-template.js';
 import { state, getDraft, setDraft, onStateChange, pushSnapshot, notifyChange } from '../state/index.js';
@@ -30,6 +29,35 @@ let canvas = null;
 
 export function getCanvas() {
   return canvas;
+}
+
+// Programmatic commands, shared by pointer input and the WebMCP tools.
+export function drawShape({ type, x = 0, y = 0, width = 80, height = 80, color = state.color }) {
+  pushSnapshot();
+  state.items.push({ kind: 'shape', type, x, y, width, height, color, fill: state.fill, strokeWidth: state.width });
+  notifyChange();
+}
+
+export function addText(text, x = 0, y = 0, color = state.color) {
+  pushSnapshot();
+  state.items.push({ kind: 'text', text, x, y, color });
+  notifyChange();
+}
+
+// A compact, serializable summary for agents — no pixel data.
+export function getCanvasState() {
+  return {
+    shapeCount: state.items.length,
+    items: state.items.map(({ kind, type, text, x, y, color, points }) => ({
+      kind,
+      type,
+      text,
+      x,
+      y,
+      color,
+      pointCount: points ? points.length : undefined,
+    })),
+  };
 }
 
 let reported = false;
@@ -89,11 +117,7 @@ class BoardCanvas extends HTMLElement {
 
       if (state.tool === 'text') {
         const text = prompt('要添加的文字：');   // a nicer inline editor can replace this
-        if (text) {
-          pushSnapshot();
-          state.items.push({ kind: 'text', text, x, y, color: state.color });
-          notifyChange();
-        }
+        if (text) addText(text, x, y);
         return;
       }
 
@@ -126,11 +150,10 @@ class BoardCanvas extends HTMLElement {
       if (draft.kind === 'path') {
         pushSnapshot();
         state.items.push({ kind: 'path', points: draft.points, color: draft.color, width: draft.width });
+        notifyChange();
       } else {
-        pushSnapshot();
-        state.items.push({ kind: 'shape', type: draft.type, x: draft.x, y: draft.y, width: draft.width, height: draft.height, color: draft.color, fill: state.fill, strokeWidth: state.width });
+        drawShape({ type: draft.type, x: draft.x, y: draft.y, width: draft.width, height: draft.height, color: draft.color });
       }
-      notifyChange();
     });
 
     canvas.addEventListener('pointercancel', () => {
