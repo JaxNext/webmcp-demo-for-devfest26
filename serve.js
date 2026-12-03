@@ -35,7 +35,7 @@ function sendFile(res, filePath, label) {
   fs.readFile(filePath, (err, body) => {
     if (err) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Not found: ' + label);
+      res.end('未找到：' + label);
       return;
     }
     res.writeHead(200, {
@@ -51,13 +51,13 @@ const server = http.createServer((req, res) => {
   try {
     pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   } catch (err) {
-    res.writeHead(400).end('Bad request');
+    res.writeHead(400).end('请求无效');
     return;
   }
 
   const target = path.resolve(ROOT, '.' + pathname);
   if (target !== ROOT && !target.startsWith(ROOT + path.sep)) {
-    res.writeHead(403).end('Forbidden');
+    res.writeHead(403).end('禁止访问');
     return;
   }
 

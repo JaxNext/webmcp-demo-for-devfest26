@@ -50,7 +50,7 @@ class PromptGenerator extends HTMLElement {
           reported = true;
           console.error('[prompt-generator] could not load prompt-generator.template.html:', err);
         }
-        this.textContent = 'The prompt generator failed to load.';
+        this.textContent = '提示词生成器加载失败。';
       });
   }
 }

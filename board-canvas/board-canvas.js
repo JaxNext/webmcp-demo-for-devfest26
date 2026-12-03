@@ -88,7 +88,7 @@ class BoardCanvas extends HTMLElement {
       const { x, y } = this.#toLocal(e);
 
       if (state.tool === 'text') {
-        const text = prompt('Text to add:');   // a nicer inline editor can replace this
+        const text = prompt('要添加的文字：');   // a nicer inline editor can replace this
         if (text) {
           pushSnapshot();
           state.items.push({ kind: 'text', text, x, y, color: state.color });

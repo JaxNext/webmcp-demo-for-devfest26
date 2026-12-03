@@ -41,7 +41,7 @@ class StylePane extends HTMLElement {
           reported = true;
           console.error('[style-pane] could not load style-pane.template.html:', err);
         }
-        this.textContent = 'This style failed to load.';
+        this.textContent = '该风格加载失败。';
       });
   }
 }
@@ -133,8 +133,8 @@ function initCopyButton(root) {
       try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
     }
-    btn.textContent = 'Copied';
-    setTimeout(() => { btn.textContent = 'Copy prompt'; }, 1500);
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = '复制提示词'; }, 1500);
   });
 }
 
