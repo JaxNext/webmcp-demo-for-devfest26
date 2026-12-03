@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 画板对决 · DevFest 26</title>
+  <meta name="description" content="同一句话，两种画法：WebMCP 工作坊参与者作品与效率对比墙。">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <p class="eyebrow">DevFest 26 · WebMCP Workshop</p>
+      <h1>同一句话，<br>两种画法。</h1>
+      <p class="lede">同一个 Agent、同一组任务：左边是没有 WebMCP 时的摸索，右边是一次工具调用的结果。拖动滑块对比每一份作品。</p>
+      <dl class="stats">
+        <div><dt>参与者</dt><dd id="stat-people">—</dd></div>
+        <div><dt>作品</dt><dd id="stat-works">—</dd></div>
+        <div><dt>平均节省时间</dt><dd id="stat-time">—</dd></div>
+        <div><dt>平均少走步数</dt><dd id="stat-steps">—</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="controls">
+      <div class="chips" id="agent-chips" aria-label="按 Agent 筛选"></div>
+      <label class="sort">排序
+        <select id="sort">
+          <option value="composite">综合表现</option>
+          <option value="time">耗时降幅</option>
+          <option value="steps">少走步数</option>
+          <option value="tokens">token 降幅</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="wall" id="wall" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>还没有作品，去画一张吧。</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>数据来自 GitHub Issue，讲师运行 <code>node scripts/build-gallery.mjs</code> 生成 <code>gallery/data.json</code>。</p>
+      <p><a href="https://github.com/JaxNext/webmcp-demo-for-devfest26/issues/new">提交你的作品 →</a></p>
+      <details>
+        <summary>Issue 正文格式</summary>
+        <pre>昵称：小林
+Agent：ChatGPT Desktop
+模型：GPT-5
+顺序：基线优先
+基线-耗时(s)：96
+基线-步数：23
+基线-tokens：18200 / 1450
+对照-耗时(s)：32
+对照-步数：3
+对照-tokens：4200 / 380
+作品-基线：![](图片地址)
+作品-WebMCP：![](图片地址)
+Prompt：把画笔设成红色、粗细 12，画一个矩形。</pre>
+      </details>
+    </div>
+  </footer>
+
+  <script defer src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>画板画笔面板模板</title>
+</head>
+<body>
+<div id="palette">
+  <label for="brush-color">画笔颜色
+    <input id="brush-color" name="color" type="color" value="#1e88e5">
+  </label>
+
+  <label for="brush-width">笔画粗细
+    <input id="brush-width" name="width" type="range" min="1" max="40" value="4">
+  </label>
+
+  <label for="brush-tool">工具
+    <select id="brush-tool" name="tool">
+      <option value="brush">画笔</option>
+      <option value="rect">矩形</option>
+      <option value="ellipse">椭圆</option>
+      <option value="line">直线</option>
+      <option value="text">文字</option>
+    </select>
+  </label>
+
+  <label for="brush-fill">
+    <input id="brush-fill" name="fill" type="checkbox">
+    填充图形
+  </label>
+</div>
+</body>
+</html>

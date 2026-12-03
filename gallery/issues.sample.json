@@ -1,0 +1,44 @@
+[
+  {
+    "number": 12,
+    "title": "[作品] 小林",
+    "createdAt": "2026-12-03T09:12:00Z",
+    "user": { "login": "xiaolin" },
+    "body": "昵称：小林\nAgent：ChatGPT Desktop\n模型：GPT-5\n顺序：基线优先\n基线-耗时(s)：96\n基线-步数：23\n基线-tokens：18200 / 1450\n对照-耗时(s)：32\n对照-步数：3\n对照-tokens：4200 / 380\n作品-基线：![](../prompt-generator/thumbs/lewitt-175.jpg)\n作品-WebMCP：![](../prompt-generator/thumbs/mondrian.png)\nPrompt：把画笔设成红色、粗细 12，画一个矩形，再写上 DevFest。"
+  },
+  {
+    "number": 13,
+    "title": "[作品] Aria",
+    "createdAt": "2026-12-03T09:18:00Z",
+    "user": { "login": "aria" },
+    "body": "昵称：Aria\nAgent：Chrome 内置 Agent\n模型：Gemini\n顺序：对照优先\n基线-耗时(s)：120\n基线-步数：31\n基线-tokens：未记录\n对照-耗时(s)：41\n对照-步数：4\n对照-tokens：未记录\n作品-基线：![](../prompt-generator/thumbs/pixel-cats.jpg)\n作品-WebMCP：![](../prompt-generator/thumbs/picasso.png)\nPrompt：画三个叠在一起的彩色圆，再写一句“你好”。"
+  },
+  {
+    "number": 14,
+    "title": "[作品] 老周",
+    "createdAt": "2026-12-03T09:24:00Z",
+    "user": { "login": "laozhou" },
+    "body": "昵称：老周\nAgent：ChatGPT Desktop\n模型：GPT-5 mini\n顺序：基线优先\n基线-耗时(s)：78\n基线-步数：17\n基线-tokens：9800 / 720\n对照-耗时(s)：29\n对照-步数：3\n对照-tokens：3100 / 260\n作品-基线：![](../prompt-generator/thumbs/kandinsky.jpg)\n作品-WebMCP：![](../prompt-generator/thumbs/riley-wave.png)\nPrompt：用直线工具画一个五角星，颜色选蓝色。"
+  },
+  {
+    "number": 15,
+    "title": "[作品] Momo",
+    "createdAt": "2026-12-03T09:31:00Z",
+    "user": { "login": "momo" },
+    "body": "昵称：Momo\nAgent：Edge Copilot\n模型：—\n顺序：基线优先\n基线-耗时(s)：143\n基线-步数：38\n基线-tokens：12400 / 900\n对照-耗时(s)：52\n对照-步数：6\n对照-tokens：4800 / 350\n作品-基线：![](../prompt-generator/thumbs/riley-shade.png)\n作品-WebMCP：![](../prompt-generator/thumbs/lewitt-1136.png)\nPrompt：画一个棋盘格背景，再叠一个半透明的椭圆。"
+  },
+  {
+    "number": 16,
+    "title": "[作品] Ken",
+    "createdAt": "2026-12-03T09:37:00Z",
+    "user": { "login": "ken" },
+    "body": "昵称：Ken\nAgent：ChatGPT Desktop\n模型：GPT-5\n顺序：对照优先\n基线-耗时(s)：88\n基线-步数：21\n基线-tokens：7600 / 540\n对照-耗时(s)：35\n对照-步数：4\n对照-tokens：2900 / 240\n作品-基线：![](../prompt-generator/thumbs/picasso.png)\n作品-WebMCP：![](../prompt-generator/thumbs/kandinsky.jpg)\nPrompt：用文字工具写下今天的日期，再用椭圆工具框住它。"
+  },
+  {
+    "number": 17,
+    "title": "[作品] 小满",
+    "createdAt": "2026-12-03T09:45:00Z",
+    "user": { "login": "xiaoman" },
+    "body": "昵称：小满\nAgent：Chrome 内置 Agent\n模型：Gemini\n顺序：基线优先\n基线-耗时(s)：110\n基线-步数：27\n基线-tokens：9000 / 600\n对照-耗时(s)：60\n对照-步数：8\n对照-tokens：5100 / 300\n作品-基线：![](../prompt-generator/thumbs/mondrian.png)\n作品-WebMCP：![](../prompt-generator/thumbs/pixel-cats.jpg)\nPrompt：画一个蓝色方块，旁边写“DEV”。"
+  }
+]

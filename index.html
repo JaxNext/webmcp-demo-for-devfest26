@@ -1,25 +1,35 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebMCP 演示 — DevFest 26</title>
-<style>
-:root{color-scheme:light dark}
-body{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:2rem;color:#1f2328;background:#fff}
-h1{font-size:1rem;font-weight:600;margin:0 0 .25rem}
-p.meta{color:#6a737d;margin:0 0 1.5rem}
-ul{list-style:none;margin:0;padding:0}
-li{padding:3px 0}
-a{color:#0969da;text-decoration:none}
-a:hover{text-decoration:underline}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="origin-trial" content="A2KUq6DUiXXFaMO7J1PJOU4PWRGXLgzwmqcCHDM7FZvSIW2zemoYGlXNYRHd/Y0KFG74kpEVCwFhz6wWuqGo3AcAAAB4eyJvcmlnaW4iOiJodHRwczovL2pheG5leHQuZ2l0aHViLmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9">
+  <title>画板</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brush-palette/brush-palette.css">
+  <link rel="stylesheet" href="board-toolbar/board-toolbar.css">
+  <link rel="stylesheet" href="board-canvas/board-canvas.css">
+  <link rel="stylesheet" href="prompt-generator/prompt-generator.css">
 </head>
 <body>
-<h1>项目中的 HTML 文件</h1>
-<p class="meta">DevFest 26 画板演示</p>
-<ul>
-  <li><a href="step-0.html">step-0.html</a></li>
-</ul>
+  <header>
+    <h1>画板</h1>
+  </header>
+
+
+  <div class="workspace">
+    <div>
+      <brush-palette></brush-palette>
+
+      <board-toolbar></board-toolbar>
+      <board-canvas></board-canvas>
+    </div>
+    <prompt-generator></prompt-generator>
+  </div>
+
+  <script type="module" src="board-toolbar/board-toolbar.js"></script>
+  <script type="module" src="brush-palette/brush-palette.js"></script>
+  <script type="module" src="board-canvas/board-canvas.js"></script>
+  <script type="module" src="prompt-generator/prompt-generator.js"></script>
 </body>
 </html>

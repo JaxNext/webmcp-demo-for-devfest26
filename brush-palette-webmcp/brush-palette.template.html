@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>画板画笔面板模板（WebMCP 版）</title>
+</head>
+<body>
+<form id="palette"
+      toolname="set-brush-style"
+      tooldescription="设置画板的画笔颜色、笔画粗细、绘制工具以及是否填充图形，修改会立即生效。"
+      toolautosubmit
+      onsubmit="return false">
+  <label for="brush-color">画笔颜色
+    <input id="brush-color" name="color" type="color" value="#1e88e5"
+           toolparamdescription="画笔颜色的十六进制色值，例如 #1e88e5。">
+  </label>
+
+  <label for="brush-width">笔画粗细
+    <input id="brush-width" name="width" type="range" min="1" max="40" value="4"
+           toolparamdescription="笔画粗细，单位为像素，取值 1 到 40。">
+  </label>
+
+  <label for="brush-tool">工具
+    <select id="brush-tool" name="tool"
+            toolparamdescription="绘制工具：brush 画笔、rect 矩形、ellipse 椭圆、line 直线、text 文字。">
+      <option value="brush">画笔</option>
+      <option value="rect">矩形</option>
+      <option value="ellipse">椭圆</option>
+      <option value="line">直线</option>
+      <option value="text">文字</option>
+    </select>
+  </label>
+
+  <label for="brush-fill">
+    <input id="brush-fill" name="fill" type="checkbox"
+           toolparamdescription="是否填充矩形和椭圆等图形。">
+    填充图形
+  </label>
+</form>
+</body>
+</html>

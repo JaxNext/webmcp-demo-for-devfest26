@@ -1,0 +1,137 @@
+{
+  "generatedAt": "2026-12-03",
+  "entries": [
+    {
+      "id": "issue-12",
+      "name": "小林",
+      "agent": "ChatGPT Desktop",
+      "model": "GPT-5",
+      "order": "baseline-first",
+      "prompt": "把画笔设成红色、粗细 12，画一个矩形，再写上 DevFest。",
+      "baseline": {
+        "time": 96,
+        "steps": 23,
+        "tokensIn": 18200,
+        "tokensOut": 1450,
+        "image": "../prompt-generator/thumbs/lewitt-175.jpg"
+      },
+      "webmcp": {
+        "time": 32,
+        "steps": 3,
+        "tokensIn": 4200,
+        "tokensOut": 380,
+        "image": "../prompt-generator/thumbs/mondrian.png"
+      }
+    },
+    {
+      "id": "issue-13",
+      "name": "Aria",
+      "agent": "Chrome 内置 Agent",
+      "model": "Gemini",
+      "order": "webmcp-first",
+      "prompt": "画三个叠在一起的彩色圆，再写一句“你好”。",
+      "baseline": {
+        "time": 120,
+        "steps": 31,
+        "tokensIn": null,
+        "tokensOut": null,
+        "image": "../prompt-generator/thumbs/pixel-cats.jpg"
+      },
+      "webmcp": {
+        "time": 41,
+        "steps": 4,
+        "tokensIn": null,
+        "tokensOut": null,
+        "image": "../prompt-generator/thumbs/picasso.png"
+      }
+    },
+    {
+      "id": "issue-14",
+      "name": "老周",
+      "agent": "ChatGPT Desktop",
+      "model": "GPT-5 mini",
+      "order": "baseline-first",
+      "prompt": "用直线工具画一个五角星，颜色选蓝色。",
+      "baseline": {
+        "time": 78,
+        "steps": 17,
+        "tokensIn": 9800,
+        "tokensOut": 720,
+        "image": "../prompt-generator/thumbs/kandinsky.jpg"
+      },
+      "webmcp": {
+        "time": 29,
+        "steps": 3,
+        "tokensIn": 3100,
+        "tokensOut": 260,
+        "image": "../prompt-generator/thumbs/riley-wave.png"
+      }
+    },
+    {
+      "id": "issue-15",
+      "name": "Momo",
+      "agent": "Edge Copilot",
+      "model": "",
+      "order": "baseline-first",
+      "prompt": "画一个棋盘格背景，再叠一个半透明的椭圆。",
+      "baseline": {
+        "time": 143,
+        "steps": 38,
+        "tokensIn": 12400,
+        "tokensOut": 900,
+        "image": "../prompt-generator/thumbs/riley-shade.png"
+      },
+      "webmcp": {
+        "time": 52,
+        "steps": 6,
+        "tokensIn": 4800,
+        "tokensOut": 350,
+        "image": "../prompt-generator/thumbs/lewitt-1136.png"
+      }
+    },
+    {
+      "id": "issue-16",
+      "name": "Ken",
+      "agent": "ChatGPT Desktop",
+      "model": "GPT-5",
+      "order": "webmcp-first",
+      "prompt": "用文字工具写下今天的日期，再用椭圆工具框住它。",
+      "baseline": {
+        "time": 88,
+        "steps": 21,
+        "tokensIn": 7600,
+        "tokensOut": 540,
+        "image": "../prompt-generator/thumbs/picasso.png"
+      },
+      "webmcp": {
+        "time": 35,
+        "steps": 4,
+        "tokensIn": 2900,
+        "tokensOut": 240,
+        "image": "../prompt-generator/thumbs/kandinsky.jpg"
+      }
+    },
+    {
+      "id": "issue-17",
+      "name": "小满",
+      "agent": "Chrome 内置 Agent",
+      "model": "Gemini",
+      "order": "baseline-first",
+      "prompt": "画一个蓝色方块，旁边写“DEV”。",
+      "baseline": {
+        "time": 110,
+        "steps": 27,
+        "tokensIn": 9000,
+        "tokensOut": 600,
+        "image": "../prompt-generator/thumbs/mondrian.png"
+      },
+      "webmcp": {
+        "time": 60,
+        "steps": 8,
+        "tokensIn": 5100,
+        "tokensOut": 300,
+        "image": "../prompt-generator/thumbs/pixel-cats.jpg"
+      }
+    }
+  ]
+}
