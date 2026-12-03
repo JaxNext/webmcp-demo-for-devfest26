@@ -31,6 +31,21 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
+function sendFile(res, filePath, label) {
+  fs.readFile(filePath, (err, body) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not found: ' + label);
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Type': MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
+      'Cache-Control': 'no-store',
+    });
+    res.end(body);
+  });
+}
+
 const server = http.createServer((req, res) => {
   let pathname;
   try {
@@ -40,30 +55,27 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let target = path.resolve(ROOT, '.' + pathname);
+  const target = path.resolve(ROOT, '.' + pathname);
   if (target !== ROOT && !target.startsWith(ROOT + path.sep)) {
     res.writeHead(403).end('Forbidden');
     return;
   }
 
+  let stats;
   try {
-    if (fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
+    stats = fs.statSync(target);
   } catch (err) {
-    // fall through: the read below reports the 404
+    sendFile(res, target, pathname); // reports the 404
+    return;
   }
 
-  fs.readFile(target, (err, body) => {
-    if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Not found: ' + pathname);
-      return;
-    }
-    res.writeHead(200, {
-      'Content-Type': MIME[path.extname(target).toLowerCase()] || 'application/octet-stream',
-      'Cache-Control': 'no-store',
-    });
-    res.end(body);
-  });
+  if (!stats.isDirectory()) {
+    sendFile(res, target, pathname);
+    return;
+  }
+
+  // Like GitHub Pages: a directory serves its index.html, or 404s.
+  sendFile(res, path.join(target, 'index.html'), pathname);
 });
 
 server.listen(PORT, () => {
