@@ -47,9 +47,11 @@ function sendFile(res, filePath, label) {
 }
 
 const server = http.createServer((req, res) => {
+  let url;
   let pathname;
   try {
-    pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    url = new URL(req.url, 'http://localhost');
+    pathname = decodeURIComponent(url.pathname);
   } catch (err) {
     res.writeHead(400).end('请求无效');
     return;
@@ -71,6 +73,13 @@ const server = http.createServer((req, res) => {
 
   if (!stats.isDirectory()) {
     sendFile(res, target, pathname);
+    return;
+  }
+
+  // Like GitHub Pages: /dir → /dir/, so relative links inside index.html resolve.
+  if (!url.pathname.endsWith('/')) {
+    res.writeHead(301, { Location: url.pathname + '/' + url.search });
+    res.end();
     return;
   }
 

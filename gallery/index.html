@@ -3,38 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent 画板对决 · DevFest 26</title>
-  <meta name="description" content="同一句话，两种画法：WebMCP 工作坊参与者作品与效率对比墙。">
-  <link rel="stylesheet" href="gallery.css">
+  <title>参与者作品墙 · DevFest 26</title>
+  <meta name="description" content="DevFest 26 WebMCP 工作坊参与者用 AI Agent 画出的作品。">
+  <link rel="stylesheet" href="./gallery.css">
 </head>
 <body>
   <header class="site">
     <div class="wrap">
       <p class="eyebrow">DevFest 26 · WebMCP Workshop</p>
-      <h1>同一句话，<br>两种画法。</h1>
-      <p class="lede">同一个 Agent、同一组任务：左边是没有 WebMCP 时的摸索，右边是一次工具调用的结果。拖动滑块对比每一份作品。</p>
-      <dl class="stats">
-        <div><dt>参与者</dt><dd id="stat-people">—</dd></div>
-        <div><dt>作品</dt><dd id="stat-works">—</dd></div>
-        <div><dt>平均节省时间</dt><dd id="stat-time">—</dd></div>
-        <div><dt>平均少走步数</dt><dd id="stat-steps">—</dd></div>
-      </dl>
+      <h1>参与者作品墙</h1>
+      <p class="lede">这些画都是参与者在工作坊现场，让 AI Agent 在画板上一笔一笔画出来的。</p>
+      <p class="count" id="count"></p>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="controls">
-      <div class="chips" id="agent-chips" aria-label="按 Agent 筛选"></div>
-      <label class="sort">排序
-        <select id="sort">
-          <option value="composite">综合表现</option>
-          <option value="time">耗时降幅</option>
-          <option value="steps">少走步数</option>
-          <option value="tokens">token 降幅</option>
-        </select>
-      </label>
-    </div>
-
     <section class="wall" id="wall" aria-live="polite"></section>
     <p class="empty" id="empty" hidden>还没有作品，去画一张吧。</p>
   </main>
@@ -62,6 +45,18 @@ Prompt：把画笔设成红色、粗细 12，画一个矩形。</pre>
     </div>
   </footer>
 
-  <script defer src="gallery.js"></script>
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭">×</button>
+    <figure>
+      <img id="lightbox-image" alt="">
+      <figcaption>
+        <strong id="lightbox-name"></strong>
+        <span id="lightbox-agent"></span>
+        <p id="lightbox-prompt"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script defer src="./gallery.js"></script>
 </body>
 </html>

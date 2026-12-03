@@ -98,6 +98,62 @@ node serve.js
 - 对 Agent 说“列出这个页面提供的工具”，它是否能提到 `set-brush-style`
 
 
+### 3.5 用命令式 API 给工具栏加三个工具
+
+声明式 API 只能包住表单；工具栏是三个按钮，需要用 `document.modelContext.registerTool()` 手动注册。
+
+打开 `board-toolbar/board-toolbar.js`，把下面这段追加到文件末尾（`customElements.define(...)` 之后）：
+
+```js
+// 把三个按钮注册成命令式 WebMCP 工具
+const tools = [
+  {
+    name: 'undo_last_action',
+    description: '撤销画板上的上一步操作，恢复到上一步之前的样子。',
+    inputSchema: { type: 'object', properties: {} },
+    execute: async () => {
+      actions.undo();
+      return '已撤销上一步操作。';
+    },
+  },
+  {
+    name: 'clear_board',
+    description: '清空整块画板。清空后仍可以通过撤销恢复。',
+    inputSchema: { type: 'object', properties: {} },
+    execute: async () => {
+      actions.clear();
+      return '画板已清空。';
+    },
+  },
+  {
+    name: 'export_board_png',
+    description: '把当前画板导出为 whiteboard.png，并触发浏览器下载。',
+    inputSchema: { type: 'object', properties: {} },
+    execute: async () => {
+      actions.export();
+      return '已导出 whiteboard.png。';
+    },
+  },
+];
+
+if (document.modelContext?.registerTool) {
+  for (const tool of tools) {
+    document.modelContext.registerTool(tool).catch((error) => {
+      console.warn('[board-toolbar] 注册失败：', tool.name, error);
+    });
+  }
+}
+```
+
+保存后硬刷新，再确认：
+
+- DevTools → Application → WebMCP 里一共 4 个工具：`set-brush-style`、`undo_last_action`、`clear_board`、`export_board_png`
+- 对 Agent 说“清空画板并导出 PNG”，画布应被清空，并下载 `whiteboard.png`
+- 点“撤销”，清空前的画面应恢复
+
+参考实现见 `board-toolbar-webmcp/board-toolbar.js`（额外用 `AbortController` 管理工具生命周期）。
+
+
 ### 3.6 如果没有出现工具
 
 1. `chrome://flags/#enable-webmcp-testing` 是否 Enabled 并重启过
@@ -106,6 +162,7 @@ node serve.js
 4. 是否硬刷新（模板是运行时 fetch 的）
 5. `<form>` 是否闭合
 6. 你的 Agent 是否真的支持 WebMCP（见 [附录 B](#b-agent-兼容性矩阵)）
+7. 三个工具栏工具没出现：在 DevTools Console 输入 `typeof document.modelContext`，应为 `"object"`；否则是 flag/Origin Trial 未生效
 
 ## 4. 本地复测（不纳入对比）
 
@@ -148,6 +205,35 @@ node serve.js
 **Q：改完没变化？**
 
 确认文件已保存、硬刷新、没有改到 `.bak`，并且服务器是从本目录启动的。
+
+
+## 7. 待办：尚未实现的 WebMCP 能力
+
+对照 `webmcp-docs/workshop-webmcp-demo-spec.md`，下面这些能力还没做。
+
+### 7.1 命令式工具
+
+- [ ] `draw_shape`：让 Agent 直接画矩形、椭圆、直线（需要先给 board-canvas 暴露程序化绘制 API）
+- [ ] `add_text`：在指定坐标添加文字
+- [ ] `get_canvas_state`：返回画布内容摘要，带 `outputSchema` 和 `readOnlyHint: true`
+
+> 这三个是最大的缺口：没有它们，WebMCP 版仍然只能改样式、撤销、清空、导出，真正“画出来”还得靠 Agent 模拟鼠标拖拽。
+
+### 7.2 声明式与交互反馈
+
+- [ ] 画笔表单提交时用 `e.agentInvoked` + `e.respondWith()` 给 Agent 明确回执（替代当前的 `onsubmit="return false"`）
+- [ ] 监听 `toolactivated` / `toolcancel`，在页面上提示当前被激活或取消的工具
+- [ ] 给 `:tool-form-active` / `:tool-submit-active` 加高亮样式，让 Agent 的目标可见
+
+### 7.3 Schema 与元数据
+
+- [ ] 为工具补 `outputSchema`，让 Agent 能校验返回值
+- [ ] 补工具注解：`clear_board`、`export_board_png` 加 `consequentialHint: true`；只读工具加 `readOnlyHint: true`
+
+### 7.4 可选（规格参考材料中出现，演示未强制）
+
+- [ ] 监听 `toolchange`，工具列表变化时刷新页面状态
+- [ ] 演示 `toolcancel`：取消一次进行中的工具调用
 
 
 ## 8. 附录
