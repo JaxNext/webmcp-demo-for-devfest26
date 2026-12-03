@@ -20,11 +20,22 @@ todo
 2. 设为 **Enabled**
 3. 点击 **Relaunch** 重启浏览器
 
-**线上自检**
+**浏览器自检**
 
 1. 打开对照页面 <https://jaxnext.github.io/webmcp-demo-for-devfest26/webmcp-version.html>
 2. F12 打开 DevTools → **Application** → **WebMCP**，应该能看到 `set-brush-style`
 3. 看不到就先不要开始：flag 未生效，或该源没有 Origin Trial token（见 [常见问题](#6-常见问题)），请找讲师
+
+**Agent 自检**
+
+> 确认 Agent 真的在这个 Chrome 实例里工作，而不是自带的浏览器。
+
+新建一个 Agent 会话，发送：
+
+   ```text
+   用 Chrome 打开 <https://jaxnext.github.io/webmcp-demo-for-devfest26/webmcp-version.html>
+   列出当前页面提供的 WebMCP 工具，然后调用 get_canvas_state，把原始返回结果告诉我。
+   ```
 
 ## 2. 线上双页对比
 
