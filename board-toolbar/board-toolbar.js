@@ -19,7 +19,7 @@ import { undo, clear } from '../state/index.js';
 import { getCanvas } from '../board-canvas/board-canvas.js';
 
 
-const actions = {
+export const actions = {
   undo,
   clear,
   export () {

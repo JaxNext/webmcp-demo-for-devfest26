@@ -151,7 +151,7 @@ if (document.modelContext?.registerTool) {
 - 对 Agent 说“清空画板并导出 PNG”，画布应被清空，并下载 `whiteboard.png`
 - 点“撤销”，清空前的画面应恢复
 
-参考实现见 `board-toolbar-webmcp/board-toolbar.js`（额外用 `AbortController` 管理工具生命周期）。
+参考实现见 `board-toolbar/webmcp-tools.js`（额外用 `AbortController` 管理工具生命周期）。
 
 
 ### 3.6 如果没有出现工具
