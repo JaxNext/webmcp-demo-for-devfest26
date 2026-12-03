@@ -130,24 +130,6 @@ export const STYLES = [
     ],
   },
   {
-    name: 'Broadway',
-    slug: 'broadway',
-    thumb: 'thumbs/broadway.jpg',
-    title: 'Broadway Boogie Woogie',
-    template: "Draw Mondrian's Broadway Boogie Woogie: a {density} grid of small rectangles in {palette}, with no black lines.",
-    fields: [
-      { label: 'Density', field: 'density', options: [
-        { value: 'fine 16×10', label: 'fine', selected: true },
-        { value: 'coarse 10×6', label: 'coarse' },
-      ] },
-      { label: 'Palette', field: 'palette', options: [
-        { value: 'yellow, red, blue and grey', label: 'full', selected: true },
-        { value: 'yellow and grey', label: 'yellow' },
-        { value: 'warm reds and ochres', label: 'warm' },
-      ] },
-    ],
-  },
-  {
     name: 'Pixel Cats',
     slug: 'pixel-cats',
     thumb: 'thumbs/pixel-cats.jpg',
