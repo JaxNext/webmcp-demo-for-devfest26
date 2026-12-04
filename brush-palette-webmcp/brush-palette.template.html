@@ -9,7 +9,7 @@
       toolname="set-brush-style"
       tooldescription="设置画板的画笔颜色、笔画粗细、绘制工具以及是否填充图形，修改会立即生效。"
       toolautosubmit
-      onsubmit="return false">
+      onsubmit="return handlePaletteSubmit(event)">
   <label for="brush-color">画笔颜色
     <input id="brush-color" name="color" type="color" value="#1e88e5"
            toolparamdescription="画笔颜色的十六进制色值，例如 #1e88e5。">
