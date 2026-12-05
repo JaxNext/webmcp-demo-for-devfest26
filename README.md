@@ -19,7 +19,7 @@
 
 3. 在 Chrome 中访问页面 `chrome://flags/#enable-webmcp-testing`，将「WebMCP for testing」设为 **Enabled**，重启浏览器。
 
-4. 在 Chrome 中访问页面 <https://jaxnext.github.io/webmcp-demo-for-devfest26/webmcp-version.html>，并用 F12 打开 DevTools → Application** → WebMCP，若能看到「Available tools」 列表不为空，则代表浏览器已就绪。
+4. 在 Chrome 中访问页面 <https://jaxnext.github.io/webmcp-demo-for-devfest26/webmcp-version.html>，并用 F12 打开 DevTools → Application → WebMCP，若能看到「Available tools」 列表不为空，则代表浏览器已就绪。
 
 ### IDE
 
@@ -28,7 +28,7 @@
 2. 在 Antigravity IDE 中新建一个会话，执行如下指令，确保 IDE 能够顺利地与 Chrome 建立连接。
 
    ```text
-   用 Chrome 打开 <https://jaxnext.github.io/webmcp-demo-for-devfest26/webmcp-version.html>
+   用 Chrome 打开 https://jaxnext.github.io/webmcp-demo-for-devfest26/webmcp-version.html
    列出当前页面提供的 WebMCP 工具，然后调用 get_canvas_state，把原始返回结果告诉我。
    ```
 ### Node.js
@@ -72,14 +72,18 @@ node -v
 2. 发送如下提示词：
 
   ```
-  用 Chrome 打开这个网页端画板应用：https://jaxnext.github.io/webmcp-demo-for-devfest26/webmcp-version.html，按照如下要求进行绘图：
+  用 Chrome 打开这个网页端画板应用：https://jaxnext.github.io/webmcp-demo-for-devfest26/webmcp-version.html，使用 WebMCP 工具按照如下要求进行绘图：
 
   绘制4只像素风猫咪，做成16×16尺寸的精灵图：每只都呈坐姿，粉色耳朵、卷曲的尾巴、黑色描边，毛色各不相同——黑、白、灰虎斑和橘虎斑，米色底。
   ```
 
 3. 完成绘画后，把消耗的时间和 token 记录下来。
 
-### 比较两次任务的消耗情况
+### 比较结果
+
+对比两次任务消耗的时间和 token，看看实验组是否更快、更省。
+
+> 提醒：如果智能体还没有支持 WebMCP，那么当执行实验组任务时，可能需要花费额外成本去理解如何使用 WebMCP。请酌情考虑这一影响因素。
 
 ## 3. 开始动手改装
 
@@ -91,14 +95,14 @@ cd webmcp-demo-for-devfest26
 node serve.js
 ```
 
-`serve.js` 会自动打开画板页面 <http://localhost:7788/>。在该页面打开 DevTools → Application** → WebMCP，可以看到「Available tools」是空的，没有任何工具。
+`serve.js` 会自动打开画板页面 <http://localhost:7788/>。在该页面打开 DevTools → Application → WebMCP，可以看到「Available tools」是空的，没有任何工具。
 
 
 ### 3.2 用声明式 API 改装画笔表单
 
 在 IDE 中打开 [brush-palette/brush-palette.template.html](./brush-palette/brush-palette.template.html)，开始如下改造：
 
-1. 将 表单元素的父容器 `<div id="palette"></div>` 替换为 `<form id="palette"></form>`
+1. 将四个表单元素的父容器 `<div id="palette"></div>` 替换为 `<form id="palette"></form>`
 2. 给 `<form>` 元素增加语义化描述和自动提交支持：
   
   ```html
@@ -169,8 +173,6 @@ node serve.js
 
 画板应用有三个功能按钮：回退、清空、导出，现在我们来改装它们。
 
-这一步，得益于原有代码的良好设计，我们可以做到不碰已有代码就完成改装，实现 WebMCP 接入层与原有业务层的解耦。
-
 1. 在 IDE 中打开文件夹 `board-toolbar`，在其中新建文件 `tool.js`。
 
 2. 在 `tool.js` 中导入如下方法，这三个方法就是三个功能按钮的点击回调
@@ -209,14 +211,14 @@ node serve.js
 
 6. 保存刷新后，在 DevTools 可以看到新增了 1 个工具：`undo_last_action`。
 
-7. 用相同的方式注册 clear 和 export 工具。
+7. 用相同的方式注册 clear 和 export 工具，具体实现可参考 [board-toolbar/webmcp-tools.js](./board-toolbar/webmcp-tools.js)。
 
 至此，三个功能按钮改装成功，智能体已经能够用 WebMCP 的方式来操作回退、清空、导出操作。
 
 
 ### 3.4 用命令式 API 改装画图功能
 
-接下来，我们把画图的能力也用 WebMCP 来改装。这里的改装逻辑和上一步相同，为节省时间，我们直接复用 [board-canvas/webmcp-tools.js](./board-canvas/webmcp-tools.js)：
+接下来，我们把画图的能力也用 WebMCP 来改装。这里的改装逻辑和上一步相同，都是把原来已有的方法包装成工具再注册。为节省时间，我已经在 [board-canvas/webmcp-tools.js](./board-canvas/webmcp-tools.js) 中预先实现了工具包装和注册逻辑，我们直接复用即可：
 
 1. 在 IDE 中打开 [index.html](./index.html)， 在 `</body>` 标签的前面引入 `tool.js`
 
@@ -232,12 +234,12 @@ node serve.js
 在 Antigravity IDE 中，让 AI 执行如下指令：
 
 ```
-  打开：http://localhost:7788/，按照如下要求进行绘图：
+  打开：http://localhost:7788/，使用 WebMCP 按照如下要求进行绘图：
 
   绘制4只像素风猫咪，做成16×16尺寸的精灵图：每只都呈坐姿，粉色耳朵、卷曲的尾巴、黑色描边，毛色各不相同——黑、白、灰虎斑和橘虎斑，米色底。
 ```
 
-如果一切顺利，你会在页面的 DevTools → Application** → WebMCP 中看到一系列的工具调用记录，而白板上也出现了智能体绘制的图画。
+如果一切顺利，你会在页面的 DevTools → Application → WebMCP 中看到一系列的工具调用记录，而白板上也出现了智能体绘制的图画。
 
 
 
