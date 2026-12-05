@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提示词生成器</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="prompt-generator.css">
+  <style>
+    /* Standalone page: the panel fills the page instead of sitting in the
+       drawing board's 340px sidebar slot. */
+    .workspace { display: block; }
+    prompt-generator {
+      max-width: 720px;
+      margin: 0 auto;
+      position: static;
+      max-height: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>提示词生成器</h1>
+  </header>
+
+  <div class="workspace">
+    <prompt-generator></prompt-generator>
+  </div>
+
+  <script type="module" src="prompt-generator.js"></script>
+</body>
+</html>
